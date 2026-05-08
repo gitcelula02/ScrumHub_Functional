@@ -1,147 +1,112 @@
-# TaskFlow - Sistema de Gestión de Proyectos con IA
+# ScrumHub
 
-Un sistema de gestión de proyectos similar a Jira con asistente de IA integrado para crear tareas, asignar responsables, gestionar prioridades y enviar alertas automáticas por correo electrónico.
+ScrumHub is an advanced project management ecosystem designed to streamline agile workflows through intelligent automation and a premium user experience. Inspired by industry leaders like Jira, it integrates an AI-driven assistant to facilitate task creation, prioritization, and team collaboration in real-time.
 
-## Características
+## Objective
 
-- 🔐 **Sistema de autenticación** (login/registro)
-- 📋 **Tableros tipo Jira** con columnas personalizables
-- 🤖 **Asistente de IA** que entiende lenguaje natural
-- 📧 **Alertas por correo** basadas en fechas y prioridades
-- 👥 **Gestión de equipos** y permisos
-- 📊 **Dashboard** con estadísticas en tiempo real
-- 📱 **Diseño responsive**
+The primary objective of ScrumHub is to provide a seamless interface for engineering teams to manage complex projects without the overhead of traditional tools. By leveraging artificial intelligence and modern database architectures, ScrumHub transforms natural language commands into actionable project entities, ensuring that project management feels fluid and intuitive.
 
-## Arquitectura MVC
+## Core Features
 
+- Advanced Authentication: Secure user access through robust authentication protocols.
+- Agile Boards: Dynamic Kanban-style boards with customizable columns for tracking task progression.
+- Intelligent Assistant: A context-aware AI capable of processing natural language to manage tasks and projects.
+- Automated Notifications: Priority-based email alerts to keep team members informed of critical deadlines.
+- Real-time Dashboard: Comprehensive analytics and performance metrics for holistic project oversight.
+- Responsive Design: A high-performance interface optimized for both desktop and mobile environments.
+
+## Technical Stack
+
+### Frontend
+- Framework: React 19
+- Build Tool: Vite
+- Styling: Tailwind CSS
+- Components: Radix UI
+- Icons: Lucide React
+
+### Backend
+- Runtime: Node.js
+- Framework: Express.js
+- Database: Supabase (PostgreSQL)
+- Persistence: MongoDB (Chat and History)
+- Email Service: Nodemailer
+
+## Directory Structure
+
+```text
+ScrumHub/
+├── backend/            # API logic and server configuration
+│   ├── config/         # Database and service initializers
+│   ├── controllers/    # Business logic for projects and tasks
+│   ├── models/         # Data schemas and database interactions
+│   ├── routes/         # API endpoint definitions
+│   └── services/       # AI integration and notification systems
+├── src/                # React frontend source code
+│   ├── components/     # Reusable UI components
+│   ├── pages/          # Main application views
+│   └── lib/            # API clients and utilities
+├── public/             # Static assets
+├── data/               # Local data backups
+└── dist/               # Production build artifacts
 ```
-proyecto-jira/
-├── backend/
-│   ├── config/          # Configuración de base de datos
-│   ├── controllers/     # Controladores (lógica de negocio)
-│   ├── models/          # Modelos (datos y operaciones)
-│   ├── routes/          # Rutas de la API
-│   ├── services/        # Servicios (IA, notificaciones)
-│   ├── middleware/       # Middlewares (autenticación)
-│   └── server.js        # Punto de entrada
-├── frontend/
-│   ├── public/
-│   │   ├── css/         # Estilos
-│   │   └── js/          # JavaScript del cliente
-│   └── views/           # Páginas HTML
-├── data/                # Archivos JSON (base de datos)
-├── .env                 # Variables de entorno
-└── package.json
-```
 
-## Instalación
+## Installation and Setup
 
-1. **Clonar o entrar al directorio:**
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
+- Supabase account and project
+- MongoDB Atlas cluster (optional for chat history)
+
+### Steps
+
+1. Clone the repository and enter the directory:
    ```bash
-   cd proyecto-jira
+   cd ScrumHub
    ```
 
-2. **Instalar dependencias:**
+2. Install the required dependencies:
    ```bash
    npm install
    ```
 
-3. **Configurar variables de entorno:**
-   Edita el archivo `.env`:
-   ```env
-   PORT=3000
-   SESSION_SECRET=tu_clave_secreta
-   EMAIL_USER=tu_correo@gmail.com
-   EMAIL_PASS=password_de_aplicacion
-   AI_API_KEY=tu_api_key_openai (opcional)
+3. Configure environment variables:
+   Create a .env file in the root directory based on the following template:
+   ```text
+   PORT=3001
+   SESSION_SECRET=your_secure_session_secret
+   SUPABASE_URL=your_supabase_url
+   SUPABASE_KEY=your_supabase_anon_key
+   MONGODB_URI=your_mongodb_connection_string
+   EMAIL_USER=your_email_address
+   EMAIL_PASS=your_app_specific_password
    ```
 
-4. **Iniciar el servidor:**
+4. Initialize the development environment:
    ```bash
-   npm start
-   # o para desarrollo con recarga automática:
    npm run dev
    ```
 
-5. **Abrir en el navegador:**
-   - Landing: http://localhost:3000/
-   - Login: http://localhost:3000/login
-   - Dashboard: http://localhost:3000/dashboard
+5. Access the application:
+   - Development Server: http://localhost:5173
+   - Backend API: http://localhost:3001
 
-## Credenciales de Prueba
+## Credentials for Testing
 
-- **Email:** admin@proyecto.com
-- **Password:** admin123
+Default administrative access:
+- Email: admin@proyecto.com
+- Password: admin123
 
-## Comandos del Asistente de IA
+## AI Assistant Commands
 
-El chat de IA acepta los siguientes comandos en lenguaje natural:
+The integrated assistant supports various commands in natural language:
 
-### Crear tareas
-- "crear tarea [título]"
-- "nueva tarea [título]"
-- "crear task [título]"
+- Creation: "crear tarea [titulo]" or "nuevo proyecto [nombre]"
+- Assignment: "asignar a [usuario] #[ID_tarea]"
+- Prioritization: "cambiar prioridad alta #[ID_tarea]"
+- Scheduling: "fecha [DD/MM/YYYY] #[ID_tarea]"
+- Discovery: "buscar [termino]"
 
-### Asignar tareas
-- "asignar a [nombre] #123"
-- Asigna la tarea #123 a un miembro del equipo
+## License
 
-### Cambiar prioridad
-- "cambiar prioridad alta #123"
-- "prioridad baja"
-
-### Establecer fecha
-- "fecha 25/12/2024 #123"
-- "vencimiento 31/12/2024"
-
-### Crear proyectos
-- "crear proyecto [nombre]"
-
-### Buscar tareas
-- "buscar [término]"
-
-## API Endpoints
-
-### Autenticación
-- `POST /api/auth/login` - Iniciar sesión
-- `POST /api/auth/register` - Registrarse
-- `POST /api/auth/logout` - Cerrar sesión
-- `GET /api/auth/me` - Usuario actual
-
-### Proyectos
-- `GET /api/projects/all` - Listar proyectos
-- `GET /api/projects/:id` - Detalles del proyecto
-- `POST /api/projects` - Crear proyecto
-- `PUT /api/projects/:id` - Actualizar proyecto
-- `DELETE /api/projects/:id` - Eliminar proyecto
-- `POST /api/projects/:id/members` - Agregar miembro
-
-### Tareas
-- `GET /api/tasks` - Listar todas las tareas
-- `GET /api/tasks/my-tasks` - Tareas del usuario actual
-- `GET /api/tasks/project/:projectId` - Tareas del proyecto
-- `GET /api/tasks/:id` - Detalles de tarea
-- `POST /api/tasks` - Crear tarea
-- `PUT /api/tasks/:id` - Actualizar tarea
-- `DELETE /api/tasks/:id` - Eliminar tarea
-- `POST /api/tasks/:id/comments` - Agregar comentario
-
-### IA
-- `POST /api/ai/chat` - Chat con IA
-- `POST /api/ai/check-alerts` - Verificar y enviar alertas
-
-## Tecnologías
-
-- **Backend:** Node.js, Express.js
-- **Frontend:** HTML5, CSS3, JavaScript vanilla
-- **Base de datos:** JSON files (simulada)
-- **Auth:** express-session, bcrypt
-- **Email:** nodemailer
-- **IA:** Procesamiento de lenguaje natural (integrado)
-
-## Notas de Desarrollo
-
-- La base de datos es archivos JSON en la carpeta `data/`
-- Las alertas de correo se envían automáticamente cada hora
-- La IA procesa comandos en español de forma nativa
-- No requiere API key externa para funcionamiento básico
+This project is maintained for educational and professional development purposes. All rights reserved.

@@ -5,6 +5,84 @@ const User = require('../models/User');
 const axios = require('axios');
 
 class AIService {
+    // ... (existing methods remain unchanged)
+
+    // ========== NUEVOS METODOS: Sugerencias con IA ==========
+
+    static async generateTasks(projectContext, sprintGoal) {
+        const apiKey = process.env.DEEPSEEK_API_KEY;
+        if (!apiKey || apiKey.includes('your_deepseek_api_key')) {
+            console.log('AI Mock Mode: generateTasks');
+            return {
+                tasks: [
+                    { title: "Definir arquitectura del proyecto", description: "Establecer la estructura base de carpetas, base de datos y tecnologias.", type: "epic", priority: "high" },
+                    { title: "Crear pantalla de inicio (landing)", description: "Disenar e implementar la pagina principal con branding.", type: "story", priority: "medium" },
+                    { title: "Implementar autenticacion de usuarios", description: "Login, registro y recuperacion de contrasena.", type: "story", priority: "high" },
+                    { title: "Disenar base de datos", description: "Esquema de tablas, relaciones e indices.", type: "task", priority: "high" },
+                    { title: "Configurar CI/CD", description: "Pipeline de integracion y despliegue continuo.", type: "task", priority: "medium" },
+                ]
+            };
+        }
+
+        try {
+            const response = await axios.post('https://api.deepseek.com/v1/chat/completions', {
+                model: "deepseek-chat",
+                messages: [
+                    { role: "system", content: "Eres un Scrum Master experto. Basado en el contexto del proyecto y el objetivo del sprint, genera una lista de 5-8 tareas especificas en JSON. Tu respuesta debe ser SOLO JSON valido con este formato: {\"tasks\": [{\"title\": \"...\", \"description\": \"...\", \"type\": \"story|task|bug\", \"priority\": \"high|medium|low\"}]}" },
+                    { role: "user", content: `Proyecto: ${projectContext}\nObjetivo: ${sprintGoal || 'Primer sprint de desarrollo'}` }
+                ],
+                response_format: { type: "json_object" }
+            }, {
+                headers: {
+                    'Authorization': `Bearer ${apiKey}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            const content = response.data.choices[0].message.content;
+            return content ? JSON.parse(content) : { tasks: [] };
+        } catch (error) {
+            console.error('AI Task Generation failed:', error.message);
+            return { tasks: [] };
+        }
+    }
+
+    static async generateEpics(projectContext) {
+        const apiKey = process.env.DEEPSEEK_API_KEY;
+        if (!apiKey || apiKey.includes('your_deepseek_api_key')) {
+            console.log('AI Mock Mode: generateEpics');
+            return {
+                epics: [
+                    { title: "Experiencia de Usuario", description: "Flujo completo de onboarding y navegacion principal.", icon: "Layout", color: "accent-blue" },
+                    { title: "Autenticacion y Seguridad", description: "Sistema de login, roles y permisos de acceso.", icon: "Shield", color: "accent-green" },
+                    { title: "Motor de Datos", description: "Modelado de base de datos, APIs y sincronizacion.", icon: "Database", color: "accent-purple" },
+                ]
+            };
+        }
+
+        try {
+            const response = await axios.post('https://api.deepseek.com/v1/chat/completions', {
+                model: "deepseek-chat",
+                messages: [
+                    { role: "system", content: "Eres un Product Owner experto. Basado en la descripcion del proyecto, genera 3-5 epicas estrategicas en JSON. Tu respuesta debe ser SOLO JSON valido con este formato: {\"epics\": [{\"title\": \"...\", \"description\": \"...\", \"icon\": \"Layers|Shield|Zap|Layout|Database\", \"color\": \"accent-blue|accent-green|accent-purple|accent-orange\"}]}" },
+                    { role: "user", content: `Proyecto: ${projectContext}` }
+                ],
+                response_format: { type: "json_object" }
+            }, {
+                headers: {
+                    'Authorization': `Bearer ${apiKey}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            const content = response.data.choices[0].message.content;
+            return content ? JSON.parse(content) : { epics: [] };
+        } catch (error) {
+            console.error('AI Epic Generation failed:', error.message);
+            return { epics: [] };
+        }
+    }
+
     static async parseCommand(userMessage, projectId, userId) {
         const message = userMessage.toLowerCase();
         

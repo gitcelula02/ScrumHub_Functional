@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyecto - TaskFlow</title>
+    <title>Proyecto - ScrumHub</title>
     <link rel="stylesheet" href="/css/dashboard.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
     <style>
@@ -93,7 +93,7 @@
     <div class="app-container">
         <aside class="sidebar">
             <div class="sidebar-header">
-                <a href="/dashboard" class="sidebar-logo"><span>📋</span> TaskFlow</a>
+                <a href="/dashboard" class="sidebar-logo"><span>📋</span> ScrumHub</a>
             </div>
             <nav class="sidebar-nav">
                 <div class="nav-section">
@@ -369,7 +369,7 @@
             members = project.members || [];
 
             document.getElementById('projectName').textContent = project.name;
-            document.title = `${project.name} - TaskFlow`;
+            document.title = `${project.name} - ScrumHub`;
 
             updateAssigneeSelects();
             renderBoard();
